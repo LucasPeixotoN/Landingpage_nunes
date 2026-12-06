@@ -136,12 +136,7 @@
         margin-top: 5px;
     }
 
-   /* Estado inicial do menu */
-.mobile-links {
-    opacity: 0;
-    transform: translateY(-12px);
-}
-
+  
 /* Animação ao abrir o menu */
 .nav-mobile[open] .mobile-links {
     animation: menuEntrada 0.4s ease both;

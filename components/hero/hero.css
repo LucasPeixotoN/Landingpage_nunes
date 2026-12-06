@@ -19,7 +19,7 @@
             rgba(0, 0, 0, 0.65) 50%,
             rgba(0, 0, 0, 0.20) 100%
         ),
-        url("../../assets/img/hero_background.png");
+        url("../../assets/img/hero_background.avif");
 
     background-size: cover;
     background-position: center;
@@ -148,7 +148,7 @@
         padding: 130px 7% 100px;
 
         background-position: 60% center;
-        background-image: url("../../assets/img/hero_background_phone.jpg");
+        background-image: url("../../assets/img/hero_background_phone.avif");
     }
 
     .hero-content {

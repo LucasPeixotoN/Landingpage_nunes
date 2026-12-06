@@ -1,0 +1,182 @@
+
+/* Seção principal */
+.hero {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    padding: 120px 8% 80px;
+
+    /* Imagem de fundo e camada escura */
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.90) 0%,
+            rgba(0, 0, 0, 0.65) 50%,
+            rgba(0, 0, 0, 0.20) 100%
+        ),
+        url("../../assets/hero-barbearia.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Conteúdo do Hero */
+.hero-content {
+    max-width: 700px;
+    color: #ffffff;
+}
+
+/* Texto superior */
+.hero-subtitle {
+    display: block;
+    color: #DDB84A;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    margin-bottom: 22px;
+}
+
+/* Título principal */
+.hero h1 {
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #DDB84A;
+}
+
+/* Descrição */
+.hero p {
+    max-width: 520px;
+
+    color: #D1D1D1;
+    font-size: 17px;
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+}
+
+/* Botões */
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Botão principal */
+.hero-btn-primary {
+    background: #DDB84A;
+    color: #ffffff;
+
+    padding: 16px 28px;
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.hero-btn-primary:hover {
+    background: #DDB84A;
+    transform: translateY(-3px);
+}
+
+/* Botão secundário */
+.hero-btn-secondary {
+    color: #ffffff;
+
+    padding: 16px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.hero-btn-secondary:hover {
+    background: #ffffff;
+    color: #171717;
+}
+
+/* Indicador de rolagem */
+.hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-scroll span {
+    color: #aaaaaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 35px;
+    background: #DDB84A;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 90vh;
+        padding: 130px 7% 100px;
+
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .hero-subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 15px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+        text-align: center;
+    }
+
+    .hero-scroll {
+        bottom: 20px;
+    }
+}

@@ -1,0 +1,154 @@
+
+/* Configuração geral do header */
+.header {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: transparent;
+    padding: 20px 5%;
+}
+
+/* Organização dos elementos */
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+    color: #e7e7e7;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #DDB84A;
+}
+
+/* Links do menu desktop */
+.nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-desktop a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-desktop a:hover {
+    color: #DDB84A;
+}
+
+/* Botão de agendamento */
+.btn-agendar {
+    background: #DDB84A;
+    color: #ffffff;
+
+    padding: 12px 22px;
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-agendar:hover {
+    background: #DDB84A;
+}
+
+/* Menu mobile escondido no desktop */
+.nav-mobile {
+    display: none;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 768px) {
+
+    .header {
+        padding: 18px 5%;
+    }
+
+    /* Esconde o menu desktop */
+    .nav-desktop,
+    .header-container > .btn-agendar {
+        display: none;
+    }
+
+    /* Exibe o menu mobile */
+    .nav-mobile {
+        display: block;
+        position: relative;
+    }
+
+    /* Ícone de três linhas */
+    .nav-mobile summary {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        list-style: none;
+        padding: 5px;
+    }
+
+    .nav-mobile summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .nav-mobile summary span {
+        width: 27px;
+        height: 3px;
+        background: #e7e7e7;
+        border-radius: 3px;
+    }
+
+    /* Links do menu aberto */
+    .mobile-links {
+        position: absolute;
+        top: 45px;
+        right: 0;
+
+        width: 220px;
+        padding: 15px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        background: #171717;
+        border: 1px solid #333333;
+        border-radius: 8px;
+    }
+
+    .mobile-links a {
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 5px;
+    }
+
+    .mobile-links a:hover {
+        background: #292929;
+        color: #DDB84A;
+    }
+
+    .mobile-links .mobile-agendar {
+        background: #DDB84A;
+        color: #000000;
+        text-align: center;
+        margin-top: 5px;
+    }
+}

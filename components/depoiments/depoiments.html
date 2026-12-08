@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="components/depoiments/depoiments.css">
+
+<section class="depoimentos" id="depoimentos">
+    <div class="depoimentos-container">
+
+        <!-- Cabeçalho da Seção (padrão visual do site) -->
+        <header class="depoimentos-header">
+            <span class="depoimentos-tag">A OPINIÃO DE QUEM CONFIA</span>
+            <h2>O que nossos clientes <span>dizem.</span></h2>
+            <p>Confira a experiência de quem já passou pela cadeira da Barbearia Nunes.</p>
+
+            <!-- Selo de Nota Geral -->
+            <div class="avaliacao-badge" aria-label="Nota média das avaliações">
+                <strong id="mediaAvaliacoes">5.0</strong>
+                <div class="avaliacao-detalhes">
+                    <span class="estrelas" id="estrelasMedia">★★★★★</span>
+                    <small id="totalAvaliacoes">0 avaliações</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área do Carrossel -->
+        <div class="carrossel-wrapper">
+            <button class="carrossel-btn anterior" id="btnAnterior" aria-label="Depoimento anterior">
+                &#10094;
+            </button>
+
+            <div class="carrossel-viewport" id="carrosselViewport">
+                <div class="carrossel-track" id="depoimentosTrack">
+                    <!-- Os cards são injetados automaticamente pelo JS -->
+                </div>
+            </div>
+
+            <button class="carrossel-btn proximo" id="btnProximo" aria-label="Próximo depoimento">
+                &#10095;
+            </button>
+        </div>
+
+        <!-- Bolinhas de paginação -->
+        <div class="carrossel-dots" id="depoimentosIndicadores" role="tablist"></div>
+
+    </div>
+</section>

@@ -1,0 +1,307 @@
+/* ==========================================================================
+   VARIÁVEIS DE CORES E ESPAÇAMENTOS (Fácil manutenção)
+   ========================================================================== */
+:root {
+    --bg-secao: #0b0b0b;
+    --bg-card: #141414;
+    --bg-badge: #222222;
+    --borda-card: #262626;
+    --dourado: #E2B842;
+    --texto-branco: #ffffff;
+    --texto-cinza: #a3a3a3;
+    --texto-apagado: #737373;
+    --gap-cards: 20px;
+}
+
+/* ==========================================================================
+   ESTRUTURA GERAL E CABEÇALHO
+   ========================================================================== */
+.depoimentos {
+    width: 100%;
+    padding: 70px 5%;
+    background-color: var(--bg-secao);
+    color: var(--texto-branco);
+    overflow: hidden;
+}
+
+.depoimentos-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.depoimentos-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.depoimentos-tag {
+    display: inline-block;
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.depoimentos-header h2 {
+    font-size: clamp(26px, 4vw, 36px); /* Adapta o tamanho automaticamente */
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 10px 0 14px;
+}
+
+.depoimentos-header h2 span {
+    color: var(--dourado);
+}
+
+.depoimentos-header p {
+    color: var(--texto-cinza);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+/* ==========================================================================
+   SELO DE NOTA GERAL
+   ========================================================================== */
+.avaliacao-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 12px;
+}
+
+.avaliacao-badge strong {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dourado);
+    line-height: 1;
+}
+
+.avaliacao-detalhes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.avaliacao-detalhes .estrelas {
+    color: var(--dourado);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.avaliacao-detalhes small {
+    color: var(--texto-cinza);
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   CARROSSEL E NAVEGAÇÃO
+   ========================================================================== */
+.carrossel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.carrossel-viewport {
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y; /* Permite rolar a página verticalmente no celular */
+}
+
+.carrossel-track {
+    display: flex;
+    gap: var(--gap-cards);
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+/* Setas laterais (Desktop) */
+.carrossel-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--borda-card);
+    background: var(--bg-card);
+    color: var(--dourado);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.carrossel-btn:hover:not(:disabled) {
+    background: var(--dourado);
+    color: #0b0b0b;
+    border-color: var(--dourado);
+}
+
+.carrossel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   CARD DE DEPOIMENTO (Alinhado ao estilo dos cards de Serviços)
+   ========================================================================== */
+.depoimento-card {
+    /* Mobile: 1 card por vez | Tablet: 2 cards | Desktop: 3 cards */
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 12px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    box-sizing: border-box;
+}
+
+.depoimento-card:hover {
+    border-color: rgba(226, 184, 66, 0.45);
+}
+
+/* Topo do Card: Tag + Estrelas */
+.card-topo {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.card-badge {
+    background: var(--bg-badge);
+    color: var(--texto-cinza);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.card-estrelas {
+    color: var(--dourado);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* Corpo do Card: Título e Comentário */
+.card-corpo h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--texto-branco);
+    margin: 0 0 8px;
+}
+
+.card-corpo p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--texto-cinza);
+    margin: 0 0 22px;
+}
+
+/* Rodapé do Card: Avatar e Nome */
+.card-rodape {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda-card);
+}
+
+.card-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(226, 184, 66, 0.12);
+    border: 1px solid rgba(226, 184, 66, 0.3);
+    color: var(--dourado);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-autor {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-autor strong {
+    font-size: 14px;
+    color: var(--texto-branco);
+}
+
+.card-autor span {
+    font-size: 12px;
+    color: var(--texto-apagado);
+}
+
+/* ==========================================================================
+   INDICADORES (BOLINHAS)
+   ========================================================================== */
+.carrossel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 26px;
+}
+
+.carrossel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 99px;
+    background: #333333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carrossel-dot.ativo {
+    width: 24px;
+    background: var(--dourado);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (Tablet e Desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .depoimento-card {
+        /* Mostra 2 cards lado a lado no tablet */
+        flex: 0 0 calc(50% - (var(--gap-cards) / 2));
+    }
+}
+
+@media (min-width: 1024px) {
+    .depoimento-card {
+        /* Mostra 3 cards lado a lado no desktop */
+        flex: 0 0 calc(33.333% - (var(--gap-cards) * 2 / 3));
+    }
+}
+
+@media (max-width: 767px) {
+    .depoimentos {
+        padding: 50px 5%;
+    }
+
+    /* No celular o usuário desliza com o dedo, então escondemos as setas */
+    .carrossel-btn {
+        display: none;
+    }
+
+    .depoimento-card {
+        padding: 20px;
+    }
+}

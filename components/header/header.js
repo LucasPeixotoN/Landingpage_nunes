@@ -7,11 +7,11 @@ const observer = new MutationObserver(() => {
 
     // Altera o fundo ao rolar a página
     window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 300);
+        header.classList.toggle('scrolled', window.scrollY > 400);
     });
 
     // Verifica a posição inicial
-    header.classList.toggle('scrolled', window.scrollY > 300);
+    header.classList.toggle('scrolled', window.scrollY > 400);
 
     // Fecha o menu mobile ao selecionar uma opção
     const menuMobile = header.querySelector('.nav-mobile');

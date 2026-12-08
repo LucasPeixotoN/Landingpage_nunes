@@ -1,0 +1,203 @@
+/* ==========================================================================
+   BANCO DE DEPOIMENTOS (Edite ou adicione novos clientes aqui)
+   ========================================================================== */
+const LISTA_DEPOIMENTOS = [
+    {
+        nome: "João Silva",
+        titulo: "Excelente atendimento!",
+        comentario: "Ambiente muito bom, resenha de qualidade e corte impecável. Virei cliente fiel!",
+        nota: 5,
+        data: "Novembro de 2026"
+    },
+    {
+        nome: "Pedro Santos",
+        titulo: "Muito satisfeito!",
+        comentario: "Atendimento pontual e profissionais que realmente entendem do que fazem.",
+        nota: 5,
+        data: "Novembro de 2026"
+    },
+    {
+        nome: "Carlos Oliveira",
+        titulo: "Melhor barbearia da região!",
+        comentario: "Tradição e cuidado em cada detalhe. Recomendo de olhos fechados.",
+        nota: 5,
+        data: "Outubro de 2026"
+    },
+    {
+        nome: "Gabriel Souza",
+        titulo: "Nota 10!",
+        comentario: "Lugar confortável, cerveja gelada e serviço de primeira qualidade.",
+        nota: 5,
+        data: "Outubro de 2026"
+    }
+];
+
+const TEMPO_AUTOPLAY = 5000; // Tempo de troca automática (5 segundos)
+
+/* ==========================================================================
+   LÓGICA DO CARROSSEL
+   ========================================================================== */
+function iniciarDepoimentos() {
+    const track = document.getElementById("depoimentosTrack");
+    if (!track || track.dataset.ativo) return;
+    track.dataset.ativo = "true";
+
+    const viewport = document.getElementById("carrosselViewport");
+    const dotsContainer = document.getElementById("depoimentosIndicadores");
+    const btnAnterior = document.getElementById("btnAnterior");
+    const btnProximo = document.getElementById("btnProximo");
+    const elMedia = document.getElementById("mediaAvaliacoes");
+    const elTotal = document.getElementById("totalAvaliacoes");
+
+    let indiceAtual = 0;
+    let timerAutoplay = null;
+    let toqueInicialX = 0;
+
+    // Previne injeção de código HTML nos textos
+    const escapar = (str) => String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[m]));
+
+    // Calcula quantos cards cabem na tela atual (1 no celular, 2 no tablet, 3 no PC)
+    const getCardsVisiveis = () => {
+        if (window.innerWidth >= 1024) return 3;
+        if (window.innerWidth >= 768) return 2;
+        return 1;
+    };
+
+    // Renderiza os cards e atualiza a média geral
+    function renderizar() {
+        const validos = LISTA_DEPOIMENTOS.filter(d => d.nota >= 1 && d.nota <= 5);
+        if (!validos.length) return;
+
+        // Atualiza resumo de notas
+        const somaNotas = validos.reduce((acc, item) => acc + item.nota, 0);
+        elMedia.textContent = (somaNotas / validos.length).toFixed(1);
+        elTotal.textContent = `${validos.length} avaliações verificadas`;
+
+        // Cria o HTML dos cards (sem badge de serviço)
+        track.innerHTML = validos.map(item => `
+            <article class="depoimento-card">
+                <div>
+                    <div class="card-topo">
+                        <span class="card-estrelas" aria-label="${item.nota} de 5 estrelas">
+                            ${"★".repeat(item.nota)}${"☆".repeat(5 - item.nota)}
+                        </span>
+                    </div>
+                    <div class="card-corpo">
+                        <h3>${escapar(item.titulo)}</h3>
+                        <p>"${escapar(item.comentario)}"</p>
+                    </div>
+                </div>
+                <footer class="card-rodape">
+                    <div class="card-avatar">${escapar(item.nome).charAt(0).toUpperCase()}</div>
+                    <div class="card-autor">
+                        <strong>${escapar(item.nome)}</strong>
+                        <span>${escapar(item.data)}</span>
+                    </div>
+                </footer>
+            </article>
+        `).join("");
+
+        criarIndicadores();
+        atualizarPosicao();
+    }
+
+    // Cria as bolinhas inferiores baseadas no número de páginas possíveis
+    function criarIndicadores() {
+        const totalPaginas = Math.max(1, LISTA_DEPOIMENTOS.length - getCardsVisiveis() + 1);
+        dotsContainer.innerHTML = "";
+
+        for (let i = 0; i < totalPaginas; i++) {
+            const dot = document.createElement("button");
+            dot.className = "carrossel-dot";
+            dot.setAttribute("aria-label", `Ir para depoimento ${i + 1}`);
+            dot.addEventListener("click", () => irPara(i));
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    // Move o carrossel para o índice desejado
+    function atualizarPosicao() {
+        const cards = track.children;
+        if (!cards.length) return;
+
+        const maxIndice = Math.max(0, cards.length - getCardsVisiveis());
+        if (indiceAtual > maxIndice) indiceAtual = 0;
+        if (indiceAtual < 0) indiceAtual = maxIndice;
+
+        // Calcula o deslocamento exato somando a largura do card + o gap de 20px
+        const larguraCard = cards[0].getBoundingClientRect().width;
+        const gap = 20;
+        const deslocamento = indiceAtual * (larguraCard + gap);
+
+        track.style.transform = `translateX(-${deslocamento}px)`;
+
+        // Atualiza bolinhas ativas
+        Array.from(dotsContainer.children).forEach((dot, idx) => {
+            dot.classList.toggle("ativo", idx === indiceAtual);
+        });
+    }
+
+    function irPara(novoIndice) {
+        indiceAtual = novoIndice;
+        atualizarPosicao();
+        reiniciarAutoplay();
+    }
+
+    // Controle automático
+    function iniciarAutoplay() {
+        clearInterval(timerAutoplay);
+        timerAutoplay = setInterval(() => irPara(indiceAtual + 1), TEMPO_AUTOPLAY);
+    }
+
+    function reiniciarAutoplay() {
+        clearInterval(timerAutoplay);
+        iniciarAutoplay();
+    }
+
+    // Eventos de clique nas setas
+    btnAnterior.addEventListener("click", () => irPara(indiceAtual - 1));
+    btnProximo.addEventListener("click", () => irPara(indiceAtual + 1));
+
+    // Eventos de toque (Swipe no celular)
+    viewport.addEventListener("touchstart", e => {
+        toqueInicialX = e.changedTouches[0].clientX;
+        clearInterval(timerAutoplay);
+    }, { passive: true });
+
+    viewport.addEventListener("touchend", e => {
+        const distancia = toqueInicialX - e.changedTouches[0].clientX;
+        if (Math.abs(distancia) > 45) {
+            irPara(distancia > 0 ? indiceAtual + 1 : indiceAtual - 1);
+        } else {
+            iniciarAutoplay();
+        }
+    }, { passive: true });
+
+    // Pausa ao passar o mouse no PC
+    viewport.addEventListener("mouseenter", () => clearInterval(timerAutoplay));
+    viewport.addEventListener("mouseleave", iniciarAutoplay);
+
+    // Recalcula layout ao redimensionar a tela
+    window.addEventListener("resize", () => {
+        criarIndicadores();
+        atualizarPosicao();
+    });
+
+    renderizar();
+    iniciarAutoplay();
+}
+
+// Garante inicialização mesmo se o HTML for carregado dinamicamente (fetch/include)
+if (document.getElementById("depoimentosTrack")) {
+    iniciarDepoimentos();
+} else {
+    const obs = new MutationObserver(() => {
+        if (document.getElementById("depoimentosTrack")) {
+            obs.disconnect();
+            iniciarDepoimentos();
+        }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+}

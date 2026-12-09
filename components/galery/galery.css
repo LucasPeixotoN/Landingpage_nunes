@@ -5,7 +5,6 @@
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Cabeçalho alinhado ao padrão das outras seções */
 .galery-header {
   text-align: center;
   padding: 0 20px;
@@ -41,58 +40,59 @@
   line-height: 1.5;
 }
 
-/* Container com efeito de fade nas bordas esquerda e direita */
 .galery-carousel {
   position: relative;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding: 10px 0;
   cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
-    black 6%,
-    black 94%,
+    black 5%,
+    black 95%,
     transparent
   );
   mask-image: linear-gradient(
     to right,
     transparent,
-    black 6%,
-    black 94%,
+    black 5%,
+    black 95%,
     transparent
   );
 }
 
-/* Trilho animado */
+.galery-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.galery-carousel.is-dragging {
+  cursor: grabbing;
+}
+
 .galery-track {
   display: flex;
   gap: 14px;
   width: max-content;
-  /* 35s deixa o movimento bem lento e elegante. Aumente para ficar mais devagar */
-  animation: scrollGalery 35s linear infinite;
 }
 
-/* Pausa suavemente ao passar o mouse ou tocar na tela */
-.galery-carousel:hover .galery-track,
-.galery-carousel:active .galery-track {
-  animation-play-state: paused;
-}
-
-/* Card da foto - Mobile First (mostra pelo menos 2 fotos simultâneas) */
+/* Mobile First: garante pelo menos 2 imagens na tela ao mesmo tempo */
 .galery-item {
-  width: 44vw; /* Em uma tela de 360px-414px, 44vw garante 2 fotos inteiras + margem */
+  width: 44vw;
   max-width: 260px;
-  aspect-ratio: 3 / 4; /* Proporção vertical ideal para fotos de cortes e barba */
+  aspect-ratio: 3 / 4;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background-color: #141414;
   flex-shrink: 0;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: border-color 0.3s ease;
 }
 
 .galery-item:hover {
@@ -104,24 +104,10 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.galery-item:hover img {
-  transform: scale(1.04);
-}
-
-/* Animação contínua (-50% desloca exatamente o tamanho do Bloco 1) */
-@keyframes scrollGalery {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-50% - 7px)); /* -7px compensa metade do gap de 14px */
-  }
-}
-
-/* Ajustes para Tablets e Desktop */
 @media (min-width: 768px) {
   .galery-section {
     padding: 90px 0;
@@ -133,20 +119,10 @@
 
   .galery-track {
     gap: 20px;
-    animation-duration: 45s; /* Mais lento em telas maiores */
   }
 
   .galery-item {
     width: 240px;
     border-radius: 18px;
-  }
-
-  @keyframes scrollGalery {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(calc(-50% - 10px)); /* -10px compensa metade do gap de 20px */
-    }
   }
 }

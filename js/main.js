@@ -25,10 +25,14 @@ fetch("components/header/header.html")
         document.getElementById("depoiments").innerHTML = data;
     });
     fetch("components/galery/galery.html")
-    .then(response => response.text())
-    .then(data => {
-        document.getElementById("galery").innerHTML = data;
-    });
+  .then((res) => res.text())
+  .then((html) => {
+    const container = document.getElementById("galery"); // verifique o ID no seu index.html
+    if (container) {
+      container.innerHTML = html;
+      iniciarCarrosselGaleria();
+    }
+  });
     fetch("components/whatsapp/whatsapp.html")
     .then(response => response.text())
     .then(data => {

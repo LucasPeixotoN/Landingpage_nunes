@@ -24,6 +24,11 @@ fetch("components/header/header.html")
     .then(data => {
         document.getElementById("depoiments").innerHTML = data;
     });
+    fetch("components/galery/galery.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("galery").innerHTML = data;
+    });
     fetch("components/whatsapp/whatsapp.html")
     .then(response => response.text())
     .then(data => {

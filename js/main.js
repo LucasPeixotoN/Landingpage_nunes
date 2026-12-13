@@ -7,7 +7,23 @@ fetch("components/header/header.html")
     fetch("components/hero/hero.html")
     .then(response => response.text())
     .then(data => {
-        document.getElementById("hero").innerHTML = data;
+        const container = document.getElementById("hero");
+        if (!container) return;
+
+        container.innerHTML = data;
+
+        const btnAgendarHero = container.querySelector(".hero-btn-primary");
+        if (btnAgendarHero) {
+            btnAgendarHero.addEventListener("click", () => {
+                if (typeof window.gtag === "function") {
+                    window.gtag("event", "clique_agendar_horario", {
+                        event_category: "agendamento",
+                        event_label: "hero_principal",
+                        transport_type: "beacon"
+                    });
+                }
+            });
+        }
     });
     fetch("components/about/about.html")
     .then(response => response.text())

@@ -3,32 +3,64 @@
    ========================================================================== */
 const LISTA_DEPOIMENTOS = [
     {
-        nome: "João Silva",
-        titulo: "Excelente atendimento!",
-        comentario: "Ambiente muito bom, resenha de qualidade e corte impecável. Virei cliente fiel!",
-        nota: 5,
-        data: "Novembro de 2026"
+    nome: "Vincius Rosa",
+    comentario: "Depois de uma experiência ruim em outro lugar, tive a sorte de encontrar essa barbearia e ser atendido pela Isabela. Ela foi muito atenciosa, extremamente profissional e fez o corte com muito capricho, dedicação e atenção aos detalhes. Dá para perceber que é uma pessoa muito detalhista e que realmente se preocupa em entregar um excelente resultado. Meu cabelo ficou exatamente como eu queria, com um acabamento impecável. Recomendo de olhos fechados!",
+    nota: 5,
+    data: "Setembro de 2025"
     },
     {
-        nome: "Pedro Santos",
-        titulo: "Muito satisfeito!",
-        comentario: "Atendimento pontual e profissionais que realmente entendem do que fazem.",
+        nome: "Kaio Cristhyan",
+        comentario: "Barbeiro experiente e muito atencioso, fácil localização, com estacionamento ao lado. Recomendo!",
         nota: 5,
-        data: "Novembro de 2026"
+        data: "Junho de 2024"
     },
     {
-        nome: "Carlos Oliveira",
-        titulo: "Melhor barbearia da região!",
-        comentario: "Tradição e cuidado em cada detalhe. Recomendo de olhos fechados.",
+        nome: "Advair Albertini",
+        comentario: "O atendimento é muito extrovertido 😃 e sempre fui atendido no horário combinado. 👏👏👏 E como em todo ano estão recebendo Brinquedos e Alimentos para distribuir dia 17/12/23 para famílias do Bairro Jacutinga",
         nota: 5,
-        data: "Outubro de 2026"
+        data: "Dezembro de 2023"
     },
     {
-        nome: "Gabriel Souza",
-        titulo: "Nota 10!",
-        comentario: "Lugar confortável, cerveja gelada e serviço de primeira qualidade.",
+        nome: "Marcia galvao",
+        comentario: "Um excelente atendimento. O atendimento do Léo e ótimo.",
         nota: 5,
-        data: "Outubro de 2026"
+        data: "Agosto de 2024"
+    },
+    {
+        nome: "Paulo Cortez",
+        comentario: "Atendimento excelente, profissionais capacitados e experientes. Local bem organizado e higienizado. Sem sombra de dúvidas indico.",
+        nota: 5,
+        data: "Março de 2025"
+    },
+    {
+        nome: "Anderson Nascimento",
+        comentario: "Excelentes profissionais e grandes amigos. Trabalho de excelência e muita resenha 😄",
+        nota: 5,
+        data: "Novembro de 2024"
+    },
+    {
+        nome: "Jefferson (Guelere)",
+        comentario: "Excelente atendimento, rápido e ótimo ambiente. Corte profissional e de ótima qualidade, pessoas educadas e humildes.",
+        nota: 5,
+        data: "Maio de 2025"
+    },
+    {
+        nome: "Edward Jesus Benbow Veas",
+        comentario: "Salão muito bom, profissional de primeira linha, ótimo atendimento, super recomedo!",
+        nota: 5,
+        data: "Fevereiro de 2024"
+    },
+    {
+        nome: "Cristino A Barbosa",
+        comentario: "Ótimos profissionais e preço justo ali é satisfação",
+        nota: 5,
+        data: "Julho de 2024"
+    },
+    {
+        nome: "Marcelo Asato",
+        comentario: "Leonardo é viadinho só o pai dele que é macho mesmo...amo eles!",
+        nota: 5,
+        data: "Janeiro de 2025"
     }
 ];
 
@@ -75,7 +107,7 @@ function iniciarDepoimentos() {
         elMedia.textContent = (somaNotas / validos.length).toFixed(1);
         elTotal.textContent = `${validos.length} avaliações verificadas`;
 
-        // Cria o HTML dos cards (sem badge de serviço)
+        // Cria o HTML dos cards 
         track.innerHTML = validos.map(item => `
             <article class="depoimento-card">
                 <div>
@@ -85,7 +117,6 @@ function iniciarDepoimentos() {
                         </span>
                     </div>
                     <div class="card-corpo">
-                        <h3>${escapar(item.titulo)}</h3>
                         <p>"${escapar(item.comentario)}"</p>
                     </div>
                 </div>

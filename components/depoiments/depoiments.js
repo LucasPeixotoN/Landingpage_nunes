@@ -3,8 +3,8 @@
    ========================================================================== */
 const LISTA_DEPOIMENTOS = [
     {
-    nome: "Vincius Rosa",
-    comentario: "Depois de uma experiência ruim em outro lugar, tive a sorte de encontrar essa barbearia e ser atendido pela Isabela. Ela foi muito atenciosa, extremamente profissional e fez o corte com muito capricho, dedicação e atenção aos detalhes. Dá para perceber que é uma pessoa muito detalhista e que realmente se preocupa em entregar um excelente resultado. Meu cabelo ficou exatamente como eu queria, com um acabamento impecável. Recomendo de olhos fechados!",
+    nome: "Eduardo Amauri",
+    comentario: "Excelente cabeleireiro,local agradável",
     nota: 5,
     data: "Setembro de 2025"
     },

@@ -33,10 +33,26 @@ fetch("components/header/header.html")
       iniciarCarrosselGaleria();
     }
   });
-    fetch("components/whatsapp/whatsapp.html")
+   fetch("components/whatsapp/whatsapp.html")
     .then(response => response.text())
     .then(data => {
-        document.getElementById("whatsapp").innerHTML = data;
+        const container = document.getElementById("whatsapp");
+        if (!container) return;
+
+        container.innerHTML = data;
+
+        const btnWhatsApp = container.querySelector("a, button");
+        if (btnWhatsApp) {
+            btnWhatsApp.addEventListener("click", () => {
+                if (typeof window.gtag === "function") {
+                    window.gtag("event", "clique_whatsapp", {
+                        event_category: "contato",
+                        event_label: "botao_whatsapp",
+                        transport_type: "beacon"
+                    });
+                }
+            });
+        }
     });
     fetch("components/footer/footer.html")
     .then(response => response.text())
